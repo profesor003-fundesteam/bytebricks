@@ -1,0 +1,16 @@
+import streamlit as st
+
+from src import analisis, graficos
+from src.comun import cargar, filtros_laterales
+
+st.set_page_config(page_title="Panama y Panama Oeste | ByteBricks", layout="wide")
+
+accidentes, totales_inec = cargar()
+rango, filtrado = filtros_laterales(accidentes)
+tabla = analisis.tabla_anio_provincia(filtrado)
+peso = analisis.peso_zona_metropolitana(tabla)
+
+st.title("Panama y Panama Oeste")
+st.pyplot(graficos.barras_zonas(analisis.accidentes_por_zona(tabla)))
+st.write("Porcentaje del total que concentran Panama y Panama Oeste, por anio:")
+st.dataframe(peso.rename("Peso (%)"), width="stretch")
