@@ -47,8 +47,35 @@ def mapa_calor(tabla: pd.DataFrame) -> Figure:
 def barras_zonas(zonas: pd.DataFrame) -> Figure:
     fig, ax = plt.subplots(figsize=(9, 4))
     zonas.plot(kind="bar", stacked=True, ax=ax, color=[AZUL, AZUL_OSCURO, GRIS])
+    ax.legend(title="", loc="upper left", bbox_to_anchor=(1.01, 1))
     ax.set_title("Accidentes por zona", color=MARINO)
     ax.set_ylabel("Accidentes")
     ax.set_xlabel("Anio")
+    fig.tight_layout()
+    return fig
+
+
+MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+
+
+def barras_estacionalidad(indice: pd.DataFrame) -> Figure:
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.bar([MESES[m - 1] for m in indice["mes"]], indice["indice"], color=AZUL)
+    ax.axhline(1, color=GRIS, linestyle="--")
+    ax.set_title("Indice estacional de accidentes por mes", color=MARINO)
+    ax.set_ylabel("Indice (1 = mes tipico)")
+    fig.tight_layout()
+    return fig
+
+
+def barras_clases(proporcion: pd.DataFrame) -> Figure:
+    colores = {"Colision": AZUL, "Atropello": AZUL_OSCURO, "Vuelco": MARINO, "Otras": GRIS}
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    proporcion.plot(kind="bar", stacked=True, ax=ax, color=colores)
+    ax.set_title("Tipo de accidente por provincia", color=MARINO)
+    ax.set_ylabel("Porcentaje de los accidentes")
+    ax.set_xlabel("")
+    ax.tick_params(axis="x", rotation=60)
+    ax.legend(title="", loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
     return fig
