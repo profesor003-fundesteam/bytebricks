@@ -1,7 +1,7 @@
 import streamlit as st
 
 from src import datos, estadistica, graficos
-from src.comun import encabezado
+from src.comun import encabezado, grafico
 
 st.set_page_config(page_title="Estadistica | ByteBricks", layout="wide")
 
@@ -17,23 +17,27 @@ def cargar_estadistica():
     return datos.cargar_accidentes_mes(), datos.cargar_accidentes_clase(), datos.cargar_lluvia()
 
 
-mes, clase, lluvia = cargar_estadistica()
+encabezado(
+    "05 / Estadistica",
+    "Meses, tipo de accidente y lluvia",
+    "Tres preguntas con pruebas estadisticas. Todos los numeros salen de pandas y scipy.",
+)
 
-encabezado("05 / Estadistica", "Meses, tipo de accidente y lluvia", "Tres preguntas con pruebas estadisticas. Todos los numeros salen de pandas y scipy.")
+mes, clase, lluvia = cargar_estadistica()
 
 st.header("Que meses son los peores")
 indice = estadistica.indice_estacional(mes)
 if indice.empty:
     st.info("No hay datos mensuales para calcular la estacionalidad.")
 else:
-    st.pyplot(graficos.barras_estacionalidad(indice))
     peor = indice.loc[indice["indice"].idxmax()]
     mejor = indice.loc[indice["indice"].idxmin()]
-    st.write(
-        f"El mes con mas accidentes es {graficos.MESES[int(peor['mes']) - 1]} "
-        f"(indice {peor['indice']:.2f}) y el de menos es "
-        f"{graficos.MESES[int(mejor['mes']) - 1]} (indice {mejor['indice']:.2f}). "
-        "Un indice de 1,10 significa 10 % mas accidentes que un mes tipico de su anio."
+    grafico(
+        graficos.barras_estacionalidad(indice),
+        f"{graficos.MESES[int(peor['mes']) - 1]} es el peor mes "
+        f"(indice {peor['indice']:.2f}) y {graficos.MESES[int(mejor['mes']) - 1]} el mas "
+        f"tranquilo ({mejor['indice']:.2f}). Un indice de 1,10 significa 10 % mas "
+        "accidentes que un mes tipico de su anio.",
     )
     efecto = estadistica.efecto_anio_atipico(mes)
     st.caption(
@@ -44,8 +48,7 @@ else:
 st.header("El tipo de accidente depende de la provincia?")
 proporcion = estadistica.proporcion_clase_por_provincia(clase)
 chi = estadistica.chi_cuadrado_clase_provincia(clase)
-st.pyplot(graficos.barras_clases(proporcion))
-st.write(chi["interpretacion"])
+grafico(graficos.barras_clases(proporcion), chi["interpretacion"])
 mayor = chi["mayor_diferencia"]
 st.caption(
     f"Mayor diferencia: {mayor['clase']} en {CON_TILDE.get(mayor['provincia'], mayor['provincia'])}. "

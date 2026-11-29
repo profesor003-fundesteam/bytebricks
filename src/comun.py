@@ -1,5 +1,6 @@
 """Partes que comparten todas las paginas del dashboard."""
 
+import matplotlib.pyplot as plt
 import streamlit as st
 
 from src import datos
@@ -92,6 +93,25 @@ ESTILO = """
     color: #5A6573;
     margin: 0;
 }
+.nota {
+    border-top: 3px solid #1428A0;
+    padding-top: 0.8rem;
+    margin-top: 2.5rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    color: #0C1B28;
+}
+.nota span {
+    display: block;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #1428A0;
+    margin-bottom: 0.5rem;
+}
 </style>
 """
 
@@ -117,7 +137,17 @@ def encabezado(seccion: str, titulo: str, bajada: str = "") -> None:
         unsafe_allow_html=True,
     )
 
-
+def grafico(fig, nota: str = "") -> None:
+    """Muestra el grafico a tres cuartos del ancho y una nota de lectura al lado."""
+    izquierda, derecha = st.columns([3, 1], gap="large")
+    izquierda.pyplot(fig)
+    plt.close(fig)
+    if nota:
+        derecha.markdown(
+            f'<div class="nota"><span>Lo que muestra</span>{nota}</div>',
+            unsafe_allow_html=True,
+        )
+        
 def filtros_laterales(accidentes):
     """Dibuja los filtros en la barra lateral y devuelve los datos filtrados."""
     anios = sorted(accidentes["anio"].unique())
