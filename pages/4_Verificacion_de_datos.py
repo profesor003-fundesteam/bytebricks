@@ -17,4 +17,4 @@ if verificacion["coincide"].all():
     st.success("Los totales coinciden en todos los anios.")
 else:
     st.error("Hay anios donde la suma no coincide con el INEC.")
-    
+        
