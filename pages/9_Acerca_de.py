@@ -1,8 +1,10 @@
 import streamlit as st
 
+from src.comun import encabezado
+
 st.set_page_config(page_title="Acerca de | ByteBricks", layout="wide")
 
-st.title("Acerca de este proyecto")
+encabezado("Metodologia", "Acerca de este proyecto", "Que es, de donde salen los datos y que limites tiene.")
 
 st.header("Que es")
 st.write(

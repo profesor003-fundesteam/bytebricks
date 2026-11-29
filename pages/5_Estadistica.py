@@ -1,6 +1,7 @@
 import streamlit as st
 
 from src import datos, estadistica, graficos
+from src.comun import encabezado
 
 st.set_page_config(page_title="Estadistica | ByteBricks", layout="wide")
 
@@ -18,7 +19,7 @@ def cargar_estadistica():
 
 mes, clase, lluvia = cargar_estadistica()
 
-st.title("Estadistica")
+encabezado("05 / Estadistica", "Meses, tipo de accidente y lluvia", "Tres preguntas con pruebas estadisticas. Todos los numeros salen de pandas y scipy.")
 
 st.header("Que meses son los peores")
 indice = estadistica.indice_estacional(mes)
