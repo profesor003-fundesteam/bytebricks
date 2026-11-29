@@ -35,3 +35,4 @@ if rango[0] != rango[1]:
     st.subheader(f"Crecimiento {rango[0]} a {rango[1]} (%)")
     st.caption("Se excluyen las provincias que parten de 0 accidentes.")
     st.dataframe(analisis.crecimiento_periodo(tabla, *rango), width="stretch")
+    

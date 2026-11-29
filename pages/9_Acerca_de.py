@@ -9,8 +9,8 @@ encabezado("Metodologia", "Acerca de este proyecto", "Que es, de donde salen los
 st.header("Que es")
 st.write(
     "Este dashboard analiza los accidentes de transito en Panama entre 2016 y 2025, "
-    "con datos oficiales del INEC. En lugar de solo contar accidentes por provincia, "
-    "compara las provincias de forma justa, tomando en cuenta cuanta gente vive en cada una."
+    "con datos oficiales del INEC: la tendencia nacional, las provincias, el peso de "
+    "la zona metropolitana y un analisis estadistico por mes, tipo de accidente y lluvia."
 )
 
 st.header("De donde salen los datos")
@@ -25,29 +25,30 @@ st.markdown(
 )
 st.caption("Los datos del INEC vienen en PDF y se pasaron a CSV, verificados contra los totales publicados.")
 
-st.header("Que es una tasa")
-st.write(
-    "La pagina de tasas por habitante y por vehiculo esta en preparacion."
-)
-
 st.header("Limitaciones")
 st.markdown(
     "- Son datos agregados por provincia y anio, no accidente por accidente.\n"
     "- Reflejan accidentes reportados, no necesariamente todos los ocurridos.\n"
     "- Las comarcas (Guna Yala, Embera y Ngabe Bugle) tienen cifras muy pequenas: "
     "los porcentajes pueden enganar y no se sacan conclusiones sin mas datos.\n"
-    "- La tasa por vehiculo es solo una comparacion, porque el registro de placas la distorsiona."
+    "- La lluvia es una estimacion de NASA POWER, no de estaciones: su analisis es exploratorio."
 )
 
 st.header("Relacion con la UNESCO")
 st.write(
-    "La pagina de tasas por habitante y por vehiculo esta en preparacion."
+    "Usamos como marco la Recomendacion de la UNESCO sobre la Etica de la Inteligencia Artificial."
 )
 st.markdown(
-    "- **Diversidad e inclusion:** incluimos las comarcas indigenas y usamos tasas para que "
-    "el conteo bruto no oculte a las zonas con menos poblacion.\n"
-    "- **Supervision humana:** la IA no decide nada, solo explica numeros que ya calculo pandas.\n"
-    "- **Transparencia:** cada dato tiene fuente y el dashboard lo verifica contra el INEC."
+    "- **Diversidad e inclusion:** la base incluye las comarcas indigenas y el dashboard "
+    "advierte cuando sus cifras son demasiado pequenas para sacar conclusiones.\n"
+    "- **Transparencia:** cada dato tiene fuente y el dashboard lo verifica contra el INEC.\n"
+    "- **Privacidad:** solo usamos datos agregados y publicos, sin informacion de personas."
+)
+
+st.header("En preparacion")
+st.write(
+    "Las tasas por habitante y por vehiculo, y una IA que explique los resultados "
+    "con numeros ya calculados por pandas, llegan en la siguiente version."
 )
 
 st.header("Equipo ByteBricks")
