@@ -27,9 +27,7 @@ st.caption("Los datos del INEC vienen en PDF y se pasaron a CSV, verificados con
 
 st.header("Que es una tasa")
 st.write(
-    "Panama y Panama Oeste siempre tienen mas accidentes porque tienen mas habitantes. "
-    "Una tasa divide los accidentes entre la poblacion (por cada 100 mil habitantes), "
-    "y asi se pueden comparar provincias grandes y pequenas."
+    "La pagina de tasas por habitante y por vehiculo esta en preparacion."
 )
 
 st.header("Limitaciones")
@@ -43,7 +41,7 @@ st.markdown(
 
 st.header("Relacion con la UNESCO")
 st.write(
-    "Usamos como marco la Recomendacion de la UNESCO sobre la Etica de la Inteligencia Artificial."
+    "La pagina de tasas por habitante y por vehiculo esta en preparacion."
 )
 st.markdown(
     "- **Diversidad e inclusion:** incluimos las comarcas indigenas y usamos tasas para que "

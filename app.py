@@ -22,7 +22,7 @@ encabezado(
     "Reporte de datos / INEC",
     "Accidentes de transito en Panama, 2016-2025",
     "Un dashboard del equipo ByteBricks para el Samsung Innovation Campus. "
-    "Compara provincias por tasas y no solo por conteo.",
+    "Diez anios de accidentes con datos oficiales del INEC.",
 )
 
 accidentes, totales_inec = cargar()
