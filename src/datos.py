@@ -9,6 +9,10 @@ RUTA_RAW = RAIZ / "data" / "raw"
 RUTA_EXTERNAL = RAIZ / "data" / "external"
 
 COLUMNAS_ACCIDENTES = {"anio", "provincia", "accidentes"}
+COMARCAS = {"Guna Yala", "Embera", "Ngabe Bugle"}
+# El INEC no habia publicado los vehiculos de 2025 al 29 de noviembre de 2026.
+ANIOS_SIN_VEHICULOS = {2025}
+LLAVE = ["anio", "provincia"]
 
 
 def cargar_accidentes(ruta: Path = RUTA_RAW / "accidentes_provincia_anio.csv") -> pd.DataFrame:
@@ -61,3 +65,48 @@ def cargar_accidentes_clase(ruta: Path = RUTA_EXTERNAL / "accidentes_clase_provi
 def cargar_lluvia(ruta: Path = RUTA_EXTERNAL / "lluvia_mes_provincia.csv") -> pd.DataFrame:
     """Devuelve anio, mes, provincia y lluvia_mm (10 provincias, sin comarcas)."""
     return _leer_externo(ruta, {"anio", "mes", "provincia", "lluvia_mm"})
+
+
+def cargar_poblacion(ruta: Path = RUTA_EXTERNAL / "poblacion_provincia_anio.csv") -> pd.DataFrame:
+    """Devuelve anio, provincia, poblacion y origen (13 provincias y comarcas)."""
+    return _leer_externo(ruta, {"anio", "provincia", "poblacion", "origen"})
+
+
+def cargar_vehiculos(ruta: Path = RUTA_EXTERNAL / "vehiculos_provincia_anio.csv") -> pd.DataFrame:
+    """Devuelve anio, provincia y vehiculos (sin comarcas)."""
+    return _leer_externo(ruta, {"anio", "provincia", "vehiculos"})
+
+
+def _validar_llave(tabla: pd.DataFrame, base: pd.DataFrame, nombre: str) -> None:
+    """Rechaza duplicados y filas cuyo anio y provincia no existan en la base."""
+    if tabla.duplicated(LLAVE).any():
+        raise ValueError(f"{nombre}: hay filas duplicadas por anio y provincia")
+    sobran = set(zip(tabla["anio"], tabla["provincia"])) - set(zip(base["anio"], base["provincia"]))
+    if sobran:
+        raise ValueError(f"{nombre}: filas que no estan en la base: {sorted(sobran)[:5]}")
+
+
+def unir_datos(accidentes: pd.DataFrame = None, poblacion: pd.DataFrame = None,
+               vehiculos: pd.DataFrame = None) -> pd.DataFrame:
+    """Une accidentes, poblacion y vehiculos por anio y provincia.
+
+    Devuelve anio, provincia, accidentes, poblacion y vehiculos. Los vehiculos
+    quedan vacios solo en las comarcas y en los anios sin publicacion.
+    """
+    accidentes = cargar_accidentes() if accidentes is None else accidentes
+    poblacion = cargar_poblacion() if poblacion is None else poblacion
+    vehiculos = cargar_vehiculos() if vehiculos is None else vehiculos
+    _validar_llave(accidentes, accidentes, "accidentes")
+    _validar_llave(poblacion, accidentes, "poblacion")
+    _validar_llave(vehiculos, accidentes, "vehiculos")
+
+    unida = accidentes[LLAVE + ["accidentes"]].merge(
+        poblacion[LLAVE + ["poblacion"]], on=LLAVE, how="left", validate="one_to_one"
+    ).merge(vehiculos[LLAVE + ["vehiculos"]], on=LLAVE, how="left", validate="one_to_one")
+
+    if unida["poblacion"].isnull().any():
+        raise ValueError("Falta poblacion en algun anio y provincia de la base")
+    se_espera_vacio = unida["provincia"].isin(COMARCAS) | unida["anio"].isin(ANIOS_SIN_VEHICULOS)
+    if not (unida["vehiculos"].isnull() == se_espera_vacio).all():
+        raise ValueError("Hay vehiculos vacios o presentes donde no se esperaba")
+    return unida
