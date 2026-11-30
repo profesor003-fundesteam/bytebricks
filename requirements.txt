@@ -4,3 +4,5 @@ seaborn
 streamlit>=1.50
 pytest
 scipy
+openpyxl
+xlrd
