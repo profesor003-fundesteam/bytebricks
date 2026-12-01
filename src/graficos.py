@@ -154,3 +154,68 @@ def barras_clases(proporcion: pd.DataFrame) -> Figure:
     ax.set_title("Tipo de accidente por provincia", loc="left", fontsize=13,
                  fontweight="bold", color=MARINO, pad=30)
     return fig
+
+def barras_tasa(tasas: pd.DataFrame, columna: str = "tasa_100mil",
+                titulo: str = "Accidentes por cada 100 000 habitantes", subtitulo: str = "",
+                resaltar: bool = True) -> Figure:
+    datos = tasas.set_index("provincia")[columna].sort_values()
+    fig, ax = plt.subplots(figsize=(9, max(3, 0.38 * len(datos) + 1)))
+    colores = [GRIS] * (len(datos) - 1) + [AZUL if resaltar else GRIS]
+    ax.barh(datos.index, datos.values, color=colores, height=0.65)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
+    ax.xaxis.set_major_formatter(_miles)
+    ax.tick_params(axis="y", labelcolor=MARINO)
+    for y, valor in enumerate(datos.values):
+        ax.text(valor, y, f"  {valor:,.0f}", va="center", fontsize=8.5,
+                color=AZUL if resaltar and y == len(datos) - 1 else GRIS_TEXTO)
+    ax.set_xlim(0, datos.max() * 1.15)
+    return _cerrar(fig, ax, titulo, subtitulo)
+
+
+def pendiente_ranking(ranking: pd.DataFrame) -> Figure:
+    """Une el puesto por conteo (izquierda) con el puesto por tasa (derecha)."""
+    fig, ax = plt.subplots(figsize=(7, max(4, 0.42 * len(ranking) + 1.5)))
+    ax.grid(False)
+    for _, fila in ranking.iterrows():
+        sube = fila["cambio_puesto"] > 0
+        baja = fila["cambio_puesto"] < 0
+        color = AZUL if sube else (AZUL_CLARO if baja else GRIS)
+        ancho = 2.4 if sube else 1.4
+        y0, y1 = fila["puesto_conteo"], fila["puesto_tasa"]
+        ax.plot([0, 1], [y0, y1], color=color, linewidth=ancho, marker="o", markersize=5)
+        ax.text(-0.04, y0, f"{fila['provincia']}  {y0}", ha="right", va="center", fontsize=9,
+                color=MARINO if sube else GRIS_TEXTO)
+        etiqueta = f"{y1}  {fila['provincia']}"
+        if fila["cambio_puesto"]:
+            etiqueta += f" ({fila['cambio_puesto']:+d})"
+        ax.text(1.04, y1, etiqueta, ha="left", va="center", fontsize=9,
+                color=AZUL if sube else (MARINO if baja else GRIS_TEXTO),
+                fontweight="bold" if sube else "normal")
+    ax.set_xlim(-0.75, 1.75)
+    ax.set_ylim(len(ranking) + 0.7, 0.3)
+    ax.set_xticks([0, 1], ["Puesto por conteo", "Puesto por tasa"])
+    ax.tick_params(axis="x", labelcolor=MARINO)
+    ax.set_yticks([])
+    ax.spines["bottom"].set_visible(False)
+    return _cerrar(fig, ax, "El ranking cambia al mirar la tasa",
+                   "En azul, las provincias que suben al ajustar por poblacion")
+
+
+def barras_cambio(cambio: pd.DataFrame, anio_base: int, anio_final: int) -> Figure:
+    datos = cambio.set_index("provincia")["cambio"].sort_values()
+    fig, ax = plt.subplots(figsize=(9, max(3, 0.38 * len(datos) + 1)))
+    colores = [AZUL if v > 0 else GRIS for v in datos.values]
+    ax.barh(datos.index, datos.values, color=colores, height=0.65)
+    ax.axvline(0, color=MARINO, linewidth=1)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
+    ax.tick_params(axis="y", labelcolor=MARINO)
+    margen = datos.abs().max() * 0.2
+    for y, valor in enumerate(datos.values):
+        ax.text(valor, y, f"  {valor:+.0f}  " if valor >= 0 else f"{valor:+.0f}  ",
+                va="center", ha="left" if valor >= 0 else "right", fontsize=8.5,
+                color=AZUL if valor > 0 else GRIS_TEXTO)
+    ax.set_xlim(min(datos.min(), 0) - margen, datos.max() + margen)
+    return _cerrar(fig, ax, f"Cambio de la tasa entre {anio_base} y {anio_final}",
+                   "Accidentes por 100 000 habitantes. En azul, las provincias que empeoraron.")

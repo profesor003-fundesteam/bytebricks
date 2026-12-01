@@ -16,6 +16,7 @@ SECCIONES = [
     ("03", "Zona metropolitana", "El peso de Panama y Panama Oeste."),
     ("04", "Verificacion", "Nuestra base comparada con el total del INEC."),
     ("05", "Estadistica", "Meses, tipo de accidente y lluvia."),
+    ("06", "Tasas", "Comparar provincias por habitante y por vehiculo."),
 ]
 
 encabezado(
