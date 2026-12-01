@@ -13,7 +13,7 @@ Borrador para revisar y reescribir con nuestras palabras antes de cargarlo en la
 
 ## 2. Nombre de la prueba
 
-TasaVial Panamá (propuesta; confirmar el nombre con el equipo y avisar al docente).
+Accidentes de Tránsito en Panamá 2016-2025.
 
 ## 3. Descripción de la prueba
 
