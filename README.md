@@ -69,13 +69,15 @@ Para correr las pruebas:
 
     python -m pytest
 
+Las imágenes de los gráficos para la presentación se exportan a `figures/` con `python -m src.exportar_figuras`.
+
 Los CSV de `data/external/` se regeneran con `python -m src.poblacion`, `python -m src.vehiculos`, `python -m src.lluvia` y `python -m src.extraccion_inec`. Este último necesita `pdftotext` (paquete `poppler-utils`).
 
 ## Estructura
 
 - `app.py`: portada del dashboard (Streamlit).
 - `pages/`: las páginas del dashboard.
-- `src/`: lógica separada de la interfaz. `datos.py` (carga y validación), `analisis.py` (métricas), `estadistica.py`, `tasas.py`, `poblacion.py`, `vehiculos.py`, `lluvia.py`, `extraccion_inec.py`, `comun.py` y `graficos.py`.
+- `src/`: lógica separada de la interfaz. `datos.py` (carga y validación), `analisis.py` (métricas), `estadistica.py`, `tasas.py`, `poblacion.py`, `vehiculos.py`, `lluvia.py`, `extraccion_inec.py`, `exportar_figuras.py`, `comun.py` y `graficos.py`.
 - `tests/`: pruebas de los datos, las métricas y las páginas.
 - `data/raw/`: datos originales; `data/external/`: datos extra; `data/processed/`: tablas limpias.
 - `docs/`: plan del proyecto, registro de fuentes, guía de estadística, decisión sobre la API de IA y planes por rol.

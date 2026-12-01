@@ -31,9 +31,9 @@ Total: 4:50, con 10 segundos de margen.
 
 **Diapositiva 3, propuesta de valor (0:40).** "Nuestra propuesta es medir con tasas: accidentes por cada 100 000 habitantes. Y el ranking cambia. Herrera pasa del puesto 7 por conteo al puesto 4 por tasa. Hay herramientas que muestran conteos; nosotros comparamos en igualdad de condiciones, incluimos las comarcas y decimos con honestidad cuándo una cifra es demasiado pequeña para concluir. Esto le sirve al INEC, a la Policía Nacional y a Tránsito para priorizar dónde actuar."
 
-**Diapositiva 4, objetivos (0:25).** "Nos propusimos cuatro cosas: comparar provincias con tasas, mostrar cuándo ocurren los accidentes y de qué tipo son, ponerlo en un dashboard que cualquiera use sin programar, y explicarlo en español sencillo con IA que no inventa cifras."
+**Diapositiva 4, objetivos (0:25).** "Nos propusimos cuatro cosas: comparar provincias con tasas, mostrar cuándo ocurren los accidentes y de qué tipo son, ponerlo en un dashboard que cualquiera use sin programar, y explicarlo sencillo con IA que no inventa cifras."
 
-**Diapositiva 5, herramientas (0:30).** "Con lo que aprendimos en clase, Python y pandas calculan todos los números y matplotlib los grafica. Por investigación propia sumamos Streamlit para el dashboard, scipy para la prueba estadística, datos satelitales de NASA POWER para la lluvia y una API de IA que solo redacta lo que pandas ya calculó. Eso es supervisión humana: las personas interpretan."
+**Diapositiva 5, herramientas (0:30).** "Con lo que aprendimos en clase, Python y pandas calculan todos los números y matplotlib los grafica. Sumamos Streamlit para el dashboard, scipy para la prueba estadística, datos satelitales de NASA POWER para la lluvia y una API de IA que solo redacta lo que pandas ya calculó. Eso es supervisión humana: las personas interpretan."
 
 ### Orador 2 (2:30)
 
@@ -41,9 +41,9 @@ Total: 4:50, con 10 segundos de margen.
 
 **Diapositiva 7, resultado 2 (0:35).** "También respondimos cuándo y cómo. Diciembre y octubre son los meses con más accidentes; enero y febrero, los de menos. Dejamos fuera 2020 porque la pandemia distorsiona el patrón. En todas las provincias dominan las colisiones, pero Darién tiene 13,6 % de vuelcos y Panamá menos del 1 %. La lluvia, en cambio, no muestra una relación clara. Y lo decimos: eso también es un resultado."
 
-**Diapositiva 8, madurez (0:30).** "Es una propuesta madura. La suma de las provincias coincide con el total oficial del INEC en los 10 años. Tenemos 68 pruebas automáticas que corren en cada cambio, y cada dato tiene su fuente y su fecha. Y advertimos los límites: la lluvia es una estimación satelital y la tasa por vehículo se distorsiona por el registro de placas. Si el INEC publica 2026, el proyecto se actualiza regenerando los datos con los comandos del README."
+**Diapositiva 8, madurez (0:30).** "Es una propuesta madura. La suma de las provincias coincide con el total oficial del INEC en los 10 años. Tenemos más de 60 pruebas automáticas que corren en cada cambio, y cada dato tiene su fuente y su fecha. Y advertimos los límites: la lluvia es una estimación satelital y la tasa por vehículo se distorsiona por el registro de placas. Si el INEC publica 2026, el proyecto se actualiza regenerando los datos."
 
-**Diapositiva 9, equipo y gestión (0:25).** "Somos cuatro personas con roles claros: estadística y documentación, datos y tasas, dashboard y diseño, e inteligencia artificial. Trabajamos con ramas y revisiones en GitHub, y cumplimos los hitos del calendario."
+**Diapositiva 9, equipo y gestión (0:25).** "Somos cuatro personas con roles claros: estadística y documentación, datos y tasas, dashboard y diseño, e inteligencia artificial. Cumplimos los hitos del calendario."
 
 **Diapositiva 10, cierre (0:20).** "Con este proyecto, cada provincia se mide con la misma vara, y quien decide ve dónde y cuándo actuar. El código, los datos y las fuentes están en nuestro repositorio. Les invitamos a probar el dashboard y a que nos hagan sus preguntas. Gracias."
 
@@ -57,7 +57,7 @@ Total: 4:50, con 10 segundos de margen.
 
 - Capturas del dashboard en `figures/`: tendencia nacional, ranking por tasa, estacionalidad, tipo de accidente y verificación de datos.
 - Un video de 30 segundos de la página de tasas, insertado en la diapositiva 6. Pesa poco si se graba a 720p.
-- Una captura de la lista de pruebas pasando (68 en verde) para la diapositiva 8.
+- Una captura de la lista de pruebas pasando (todas en verde) para la diapositiva 8.
 
 ## Preguntas probables
 
