@@ -7,23 +7,24 @@ import streamlit as st
 
 from src import analisis
 from src.comun import cargar, encabezado, filtros_laterales
+from src.nombres import visible
 
-st.set_page_config(page_title="ByteBricks | Accidentes en Panama", layout="wide")
+st.set_page_config(page_title="ByteBricks | Accidentes en Panamá", layout="wide")
 
 SECCIONES = [
-    ("01", "Tendencia", "Diez anios de accidentes y el efecto de la pandemia."),
-    ("02", "Provincias", "Donde ocurren y cuanto crecio cada una."),
-    ("03", "Zona metropolitana", "El peso de Panama y Panama Oeste."),
-    ("04", "Verificacion", "Nuestra base comparada con el total del INEC."),
-    ("05", "Estadistica", "Meses, tipo de accidente y lluvia."),
-    ("06", "Tasas", "Comparar provincias por habitante y por vehiculo."),
+    ("01", "Tendencia", "Diez años de accidentes y el efecto de la pandemia."),
+    ("02", "Provincias", "Dónde ocurren y cuánto creció cada una."),
+    ("03", "Zona metropolitana", "El peso de Panamá y Panamá Oeste."),
+    ("04", "Verificación", "Nuestra base comparada con el total del INEC."),
+    ("05", "Estadística", "Meses, tipo de accidente y lluvia."),
+    ("06", "Tasas", "Comparar provincias por habitante y por vehículo."),
 ]
 
 encabezado(
     "Reporte de datos / INEC",
-    "Accidentes de transito en Panama, 2016-2025",
+    "Accidentes de tránsito en Panamá, 2016-2025",
     "Un dashboard del equipo ByteBricks para el Samsung Innovation Campus. "
-    "Diez anios de accidentes con datos oficiales del INEC.",
+    "Diez años de accidentes con datos oficiales del INEC.",
 )
 
 accidentes, totales_inec = cargar()
@@ -35,8 +36,8 @@ col1, col2, col3 = st.columns(3)
 col1.metric(f"Accidentes en {rango[1]}", f"{total[rango[1]]:,}")
 if rango[0] != rango[1]:
     variacion = analisis.variacion_anual(total).iloc[-1]
-    col2.metric("Variacion frente al anio anterior", f"{variacion:.1f} %")
-col3.metric("Provincia con mas accidentes", resumen.index[0])
+    col2.metric("Variación frente al año anterior", f"{variacion:.1f} %")
+col3.metric("Provincia con más accidentes", visible(resumen.index[0]))
 
 for col, (numero, titulo, texto) in zip(st.columns(len(SECCIONES)), SECCIONES):
     col.markdown(
