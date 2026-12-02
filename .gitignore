@@ -3,6 +3,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .env
+.streamlit/secrets.toml
 .pytest_cache/
 
 # Descargas que se regeneran con src/extraccion_inec.py y src/lluvia.py

@@ -8,6 +8,9 @@ lee: etiquetas de graficos, encabezados de tablas y listas de seleccion.
 
 import pandas as pd
 
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre")
+
 CON_TILDE = {
     "Panama": "Panamá",
     "Panama Oeste": "Panamá Oeste",
