@@ -36,7 +36,7 @@ def exportar(anio: int | None = None, carpeta: Path = CARPETA) -> list[Path]:
     rutas.append(_guardar(graficos.linea_total(total), "01_tendencia_nacional.png", carpeta))
 
     por_habitante = tasas.tasa_por_100mil_habitantes(unidos[unidos["anio"] == anio])
-    rutas.append(_guardar(graficos.barras_tasa(por_habitante, subtitulo=f"Anio {anio}"),
+    rutas.append(_guardar(graficos.barras_tasa(por_habitante, subtitulo=f"Año {anio}"),
                           f"02_tasas_por_habitante_{anio}.png", carpeta))
 
     ranking = tasas.comparar_ranking(unidos, anio)
