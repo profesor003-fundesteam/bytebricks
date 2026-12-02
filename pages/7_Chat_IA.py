@@ -14,6 +14,7 @@ from src.ia import (
 
 
 _MOTORES = {"gemini": "Gemini", "groq": "Groq", "python": "Python"}
+_PALETA = ["#1428A0", "#8FA3E8", "#2B455F", "#C5CCD6"]
 cargar_tasas = st.cache_data(datos.unir_datos)
 cargar_meses = st.cache_data(datos.cargar_accidentes_mes)
 cargar_clases = st.cache_data(datos.cargar_accidentes_clase)
@@ -42,11 +43,11 @@ def mostrar_datos(resultado):
         if grafico:
             base = alt.Chart(tabla, title=grafico["titulo"])
             serie = grafico["tipo"] == "linea"
-            marca = base.mark_line(point=True) if serie else base.mark_bar(color="#1428A0")
+            marca = base.mark_line(point=True, color=_PALETA[0]) if serie else base.mark_bar(color=_PALETA[0])
             eje_x = alt.X(f"{grafico['x']}:O", sort="-y" if grafico["x"] == "Territorio" else "ascending")
             ejes = {"x": eje_x, "y": alt.Y(f"{grafico['y']}:Q", scale=alt.Scale(zero=True)), "tooltip": list(tabla.columns)}
             if grafico["color"]:
-                ejes["color"] = alt.Color(f"{grafico['color']}:N")
+                ejes["color"] = alt.Color(f"{grafico['color']}:N", scale=alt.Scale(range=_PALETA))
             st.altair_chart(marca.encode(**ejes), width="stretch")
     for aviso in resultado["advertencias"]:
         st.warning(aviso)
@@ -131,7 +132,7 @@ def preparar_mensaje(pregunta, configuracion=None):
 
 st.set_page_config(page_title="ByteBricks | Chat IA", layout="wide")
 encabezado(
-    "Consultas / INEC",
+    "07 / Chat IA",
     "Asistente de ByteBricks",
     "Consulta los datos del INEC y planifica la prevención de accidentes por provincia y temporada.",
 )

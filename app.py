@@ -18,6 +18,7 @@ SECCIONES = [
     ("04", "Verificación", "Nuestra base comparada con el total del INEC."),
     ("05", "Estadística", "Meses, tipo de accidente y lluvia."),
     ("06", "Tasas", "Comparar provincias por habitante y por vehículo."),
+    ("07", "Chat IA", "Pregúntale a los datos y planifica la prevención."),
 ]
 
 encabezado(
