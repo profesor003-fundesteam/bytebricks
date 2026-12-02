@@ -3,6 +3,8 @@
 import matplotlib.pyplot as plt
 import streamlit as st
 
+from src.nombres import visible
+
 from src import datos
 
 ESTILO = """
@@ -125,7 +127,7 @@ def encabezado(seccion: str, titulo: str, bajada: str = "") -> None:
     """Encabezado de cada pagina: seccion en azul, titular y una frase de contexto."""
     st.markdown(ESTILO, unsafe_allow_html=True)
     st.sidebar.markdown(
-        '<div class="marca"><b>ByteBricks</b><br>Accidentes de transito<br>Panama 2016-2025</div>',
+        '<div class="marca"><b>ByteBricks</b><br>Accidentes de tránsito<br>Panamá 2016-2025</div>',
         unsafe_allow_html=True,
     )
     texto_bajada = f'<p class="bajada">{bajada}</p>' if bajada else ""
@@ -156,10 +158,10 @@ def filtros_laterales(accidentes):
     with st.sidebar:
         st.header("Filtros")
         rango = st.slider(
-            "Rango de anios", anios[0], anios[-1], (anios[0], anios[-1]), key="rango"
+            "Rango de años", anios[0], anios[-1], (anios[0], anios[-1]), key="rango"
         )
         seleccion = st.multiselect(
-            "Provincias y comarcas", provincias, default=provincias, key="seleccion"
+            "Provincias y comarcas", provincias, default=provincias, key="seleccion", format_func=visible
         )
 
     if not seleccion:

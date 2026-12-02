@@ -11,6 +11,8 @@ import seaborn as sns
 from matplotlib.colors import LinearSegmentedColormap, PowerNorm
 from matplotlib.figure import Figure
 
+from src.nombres import visible
+
 # Paleta Samsung (la misma de .streamlit/config.toml)
 AZUL = "#1428A0"
 MARINO = "#0C1B28"
@@ -18,7 +20,7 @@ AZUL_OSCURO = "#2B455F"
 AZUL_CLARO = "#8FA3E8"
 GRIS = "#C5CCD6"
 GRIS_TEXTO = "#6B7785"
-FUENTE = "Fuente: INEC, Departamento de Operaciones del Transito de la Policia Nacional."
+FUENTE = "Fuente: INEC, Departamento de Operaciones del Tránsito de la Policía Nacional."
 
 MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 
@@ -74,7 +76,7 @@ def linea_total(total: pd.Series) -> Figure:
     if 2020 in total.index and len(total) > 2:
         ax.annotate("2020: pandemia", (2020, total[2020]), xytext=(10, 0),
                     textcoords="offset points", ha="left", va="center", fontsize=8.5, color=GRIS_TEXTO)
-    return _cerrar(fig, ax, "Accidentes de transito por anio", "Total nacional")
+    return _cerrar(fig, ax, "Accidentes de tránsito por año", "Total nacional")
 
 
 def barras_provincias(resumen: pd.DataFrame) -> Figure:
@@ -82,7 +84,7 @@ def barras_provincias(resumen: pd.DataFrame) -> Figure:
     alto = max(3, 0.38 * len(datos) + 1)
     fig, ax = plt.subplots(figsize=(9, alto))
     colores = [GRIS] * (len(datos) - 1) + [AZUL]
-    ax.barh(datos.index, datos.values, color=colores, height=0.65)
+    ax.barh([visible(n) for n in datos.index], datos.values, color=colores, height=0.65)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", visible=True)
     ax.xaxis.set_major_formatter(_miles)
@@ -98,20 +100,20 @@ def mapa_calor(tabla: pd.DataFrame) -> Figure:
     orden = tabla.sum().sort_values(ascending=False).index
     escala = LinearSegmentedColormap.from_list("samsung", ["#F2F4F8", AZUL_CLARO, AZUL, MARINO])
     fig, ax = plt.subplots(figsize=(10, 5.5))
-    sns.heatmap(tabla[orden].T, cmap=escala, norm=PowerNorm(gamma=0.4), ax=ax,
+    sns.heatmap(tabla[orden].T.rename(index=visible), cmap=escala, norm=PowerNorm(gamma=0.4), ax=ax,
                 linewidths=1.5, linecolor="white",
                 cbar_kws={"label": "Accidentes", "shrink": 0.7})
     ax.grid(False)
     ax.set_xlabel("")
     ax.set_ylabel("")
     ax.tick_params(axis="y", labelcolor=MARINO)
-    return _cerrar(fig, ax, "Accidentes por provincia y anio", "Ordenado de mayor a menor. Escala comprimida para ver las provincias pequenas.")
+    return _cerrar(fig, ax, "Accidentes por provincia y año", "Ordenado de mayor a menor. Escala comprimida para ver las provincias pequeñas.")
 
 
 def barras_zonas(zonas: pd.DataFrame) -> Figure:
     colores = {"Panama": AZUL, "Panama Oeste": AZUL_CLARO, "Resto del pais": GRIS}
     fig, ax = plt.subplots(figsize=(9, 4.2))
-    zonas.plot(kind="bar", stacked=True, ax=ax, width=0.7,
+    zonas.rename(columns=visible).plot(kind="bar", stacked=True, ax=ax, width=0.7,
                color=[colores.get(c, AZUL_OSCURO) for c in zonas.columns])
     ax.yaxis.set_major_formatter(_miles)
     ax.set_xlabel("")
@@ -128,11 +130,11 @@ def barras_estacionalidad(indice: pd.DataFrame) -> Figure:
     ax.bar([MESES[m - 1] for m in indice["mes"]], indice["indice"] - 1, bottom=1,
            color=colores, width=0.65)
     ax.axhline(1, color=MARINO, linewidth=1)
-    ax.text(-0.45, 1, "mes tipico ", va="bottom", fontsize=8, color=MARINO)
+    ax.text(-0.45, 1, "mes típico ", va="bottom", fontsize=8, color=MARINO)
     rango = max(abs(indice["indice"] - 1)) * 1.3
     ax.set_ylim(1 - rango, 1 + rango)
-    return _cerrar(fig, ax, "Meses con mas y menos accidentes",
-                   "Indice estacional: en azul, los meses por encima de lo normal. Sin 2020.")
+    return _cerrar(fig, ax, "Meses con más y menos accidentes",
+                   "Índice estacional: en azul, los meses por encima de lo normal. Sin 2020.")
 
 
 def barras_clases(proporcion: pd.DataFrame) -> Figure:
@@ -141,7 +143,7 @@ def barras_clases(proporcion: pd.DataFrame) -> Figure:
     datos = proporcion.loc[orden, primero + [c for c in proporcion.columns if c not in primero]]
     colores = {"Colision": AZUL, "Atropello": AZUL_CLARO, "Vuelco": MARINO, "Otras": GRIS}
     fig, ax = plt.subplots(figsize=(9, max(3, 0.4 * len(datos) + 1.2)))
-    datos.plot(kind="barh", stacked=True, ax=ax, width=0.7,
+    datos.rename(index=visible, columns=visible).plot(kind="barh", stacked=True, ax=ax, width=0.7,
                color=[colores.get(c, AZUL_OSCURO) for c in datos.columns])
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", visible=True)
@@ -161,7 +163,7 @@ def barras_tasa(tasas: pd.DataFrame, columna: str = "tasa_100mil",
     datos = tasas.set_index("provincia")[columna].sort_values()
     fig, ax = plt.subplots(figsize=(9, max(3, 0.38 * len(datos) + 1)))
     colores = [GRIS] * (len(datos) - 1) + [AZUL if resaltar else GRIS]
-    ax.barh(datos.index, datos.values, color=colores, height=0.65)
+    ax.barh([visible(n) for n in datos.index], datos.values, color=colores, height=0.65)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", visible=True)
     ax.xaxis.set_major_formatter(_miles)
@@ -184,9 +186,9 @@ def pendiente_ranking(ranking: pd.DataFrame) -> Figure:
         ancho = 2.4 if sube else 1.4
         y0, y1 = fila["puesto_conteo"], fila["puesto_tasa"]
         ax.plot([0, 1], [y0, y1], color=color, linewidth=ancho, marker="o", markersize=5)
-        ax.text(-0.04, y0, f"{fila['provincia']}  {y0}", ha="right", va="center", fontsize=9,
+        ax.text(-0.04, y0, f"{visible(fila['provincia'])}  {y0}", ha="right", va="center", fontsize=9,
                 color=MARINO if sube else GRIS_TEXTO)
-        etiqueta = f"{y1}  {fila['provincia']}"
+        etiqueta = f"{y1}  {visible(fila['provincia'])}"
         if fila["cambio_puesto"]:
             etiqueta += f" ({fila['cambio_puesto']:+d})"
         ax.text(1.04, y1, etiqueta, ha="left", va="center", fontsize=9,
@@ -199,14 +201,14 @@ def pendiente_ranking(ranking: pd.DataFrame) -> Figure:
     ax.set_yticks([])
     ax.spines["bottom"].set_visible(False)
     return _cerrar(fig, ax, "El ranking cambia al mirar la tasa",
-                   "En azul, las provincias que suben al ajustar por poblacion")
+                   "En azul, las provincias que suben al ajustar por población")
 
 
 def barras_cambio(cambio: pd.DataFrame, anio_base: int, anio_final: int) -> Figure:
     datos = cambio.set_index("provincia")["cambio"].sort_values()
     fig, ax = plt.subplots(figsize=(9, max(3, 0.38 * len(datos) + 1)))
     colores = [AZUL if v > 0 else GRIS for v in datos.values]
-    ax.barh(datos.index, datos.values, color=colores, height=0.65)
+    ax.barh([visible(n) for n in datos.index], datos.values, color=colores, height=0.65)
     ax.axvline(0, color=MARINO, linewidth=1)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", visible=True)
