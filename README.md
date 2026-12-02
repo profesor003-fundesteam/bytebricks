@@ -91,7 +91,7 @@ El chat limita cada pregunta a 300 caracteres. `IA_MAX_LLAMADAS` permite de uno 
 
 ### Preparar Streamlit Community Cloud
 
-Cuando la rama con la implementación esté en GitHub, selecciona el repositorio y esa rama en [Streamlit Community Cloud](https://share.streamlit.io/) y elige `app.py` como archivo principal. Para activar la interpretación entra a **Advanced settings → Secrets**, pega la configuración privada en formato TOML y guarda. Con el campo vacío, sigue disponible la consulta estadística. [Gestión de secretos en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
+Con el repositorio en GitHub, selecciona el repositorio y la rama `main` en [Streamlit Community Cloud](https://share.streamlit.io/) y elige `app.py` como archivo principal. Para activar la interpretación entra a **Advanced settings → Secrets**, pega la configuración privada en formato TOML y guarda. Con el campo vacío, sigue disponible la consulta estadística. [Gestión de secretos en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
 ### Ejecutar las pruebas
 

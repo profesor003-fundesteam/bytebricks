@@ -62,15 +62,25 @@ st.markdown(
     "- **Transparencia:** cada dato tiene fuente y el dashboard lo verifica contra el INEC.\n"
     "- **Privacidad:** solo usamos datos agregados y públicos, sin información de personas.\n"
     "- **Supervisión humana:** los números los calcula pandas y las personas del equipo "
-    "los interpretan; la IA, cuando se integre, solo redactará."
+    "los interpretan; la IA no calcula cifras, solo ayuda a elegir la consulta y a redactar."
 )
 
 st.header("Sobre la inteligencia artificial")
 st.write(
-    "Este dashboard todavía no usa IA: todos los números y gráficos salen de cálculos con "
-    "pandas sobre datos del INEC. Estamos desarrollando una función que explique los "
-    "resultados en palabras sencillas. Su regla es que la IA solo redacta cifras ya calculadas, "
-    "y un control rechaza cualquier número que no esté en los datos."
+    "La página **Chat IA** responde preguntas sobre los datos: totales, comparaciones, "
+    "tendencias, distribuciones y tasas. También estima cuántos accidentes podrían "
+    "registrarse en una provincia en una época como fin de año o Carnaval, y propone "
+    "medidas de prevención."
+)
+st.markdown(
+    "- **Los números siempre los calcula Python.** Las tablas, los gráficos y las cifras "
+    "salen de pandas sobre datos del INEC, nunca del modelo de IA.\n"
+    "- **La IA es opcional.** Gemini o Groq solo eligen qué cálculo autorizado ejecutar "
+    "y una frase de interpretación que el programa valida. Sin claves, el chat sigue "
+    "funcionando con consultas locales.\n"
+    "- **Las proyecciones son estimaciones.** Se muestran con su intervalo y se comprueban "
+    "con años anteriores, pero no son certezas: los cambios de movilidad, de infraestructura "
+    "o de registro pueden alterarlas."
 )
 
 st.header("Equipo ByteBricks")
