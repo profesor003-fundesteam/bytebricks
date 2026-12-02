@@ -7,6 +7,8 @@ from src.nombres import visible
 
 from src import datos
 
+LOGO_SAMSUNG = datos.RAIZ / "assets" / "SIC.jpg"
+
 ESTILO = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
@@ -72,7 +74,30 @@ ESTILO = """
     padding-bottom: 0.8rem;
     margin-bottom: 0.4rem;
 }
-.marca b { color: #1428A0; }
+[data-testid="stSidebarHeader"]:has(:is([data-testid="stSidebarLogo"], [data-testid="stLogo"])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 0.5rem;
+    height: auto;
+    padding-top: 0.9rem;
+    margin-bottom: 0.85rem;
+}
+[data-testid="stSidebarHeader"] :is([data-testid="stSidebarLogo"], [data-testid="stLogo"]) {
+    display: block;
+    width: 100%;
+    max-width: 12rem;
+    height: auto;
+    border-radius: 8px;
+}
+[data-testid="stSidebarHeader"]:has(:is([data-testid="stSidebarLogo"], [data-testid="stLogo"]))::after {
+    content: "ByteBricks";
+    grid-column: 1 / -1;
+    color: #1428A0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
 .indice {
     border-top: 1px solid #D5DCE6;
     padding-top: 0.8rem;
@@ -125,9 +150,10 @@ def cargar() -> tuple:
 
 def encabezado(seccion: str, titulo: str, bajada: str = "") -> None:
     """Encabezado de cada pagina: seccion en azul, titular y una frase de contexto."""
+    st.logo(str(LOGO_SAMSUNG), size="large")
     st.markdown(ESTILO, unsafe_allow_html=True)
     st.sidebar.markdown(
-        '<div class="marca"><b>ByteBricks</b><br>Accidentes de tránsito<br>Panamá 2016-2025</div>',
+        '<div class="marca">Accidentes de tránsito<br>Panamá 2016-2025</div>',
         unsafe_allow_html=True,
     )
     texto_bajada = f'<p class="bajada">{bajada}</p>' if bajada else ""

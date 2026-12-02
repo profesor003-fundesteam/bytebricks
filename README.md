@@ -18,7 +18,7 @@ En Panamá se registraron 53 132 accidentes de tránsito en 2025, 8,7 % más que
 1. Comparar las provincias y comarcas con tasas por cada 100 000 habitantes, no solo con conteos.
 2. Mostrar con estadística cuándo ocurren los accidentes (meses) y de qué tipo son (colisión, atropello, vuelco), y si la lluvia se relaciona con ellos.
 3. Dejar todo en un dashboard interactivo que cualquier persona pueda usar sin saber programar.
-4. Explicar los resultados en español sencillo con una IA que solo redacta cifras ya calculadas por pandas (en curso).
+4. Explicar los totales nacionales en español sencillo con una interpretación basada en cifras calculadas por pandas.
 
 ## Herramientas
 
@@ -26,17 +26,18 @@ En Panamá se registraron 53 132 accidentes de tránsito en 2025, 8,7 % más que
 - matplotlib y seaborn para los gráficos.
 - Streamlit para el dashboard (`app.py` y `pages/`).
 - pytest para las pruebas y GitHub Actions para revisarlas en cada pull request.
-- API de IA (Gemini como principal, Groq como respaldo) para redactar los informes. Detalle en `docs/decision_api_ia.md`.
+- API de IA (Gemini como principal, Groq como respaldo) para interpretar los totales nacionales en el chat. Detalle en `docs/decision_api_ia.md`.
 - Fuentes: INEC (accidentes, población y vehículos) y NASA POWER (lluvia).
 
 ## Resultado
 
-Un dashboard con siete páginas:
+Un dashboard con ocho páginas:
 
 - Tendencia nacional, provincias, y Panamá y Panamá Oeste.
 - Verificación de datos: la suma de las provincias coincide con el total del INEC en los 10 años.
 - Estadística: estacionalidad por mes, tipo de accidente por provincia (chi-cuadrado) y lluvia.
 - Tasas por habitante (la principal) y por vehículo (solo como comparación, con advertencia).
+- **Chat IA** consulta totales, comparaciones, tendencias, distribuciones y tasas. También estima cuántos accidentes podrían registrarse en una provincia y propone medidas de prevención para fin de año, Carnaval, Semana Santa, Fiestas Patrias u otro mes. Presenta el intervalo predictivo, la probabilidad de superar un umbral y su comprobación con años anteriores.
 - Acerca de: fuentes, límites y relación con la UNESCO.
 
 Lo que muestran los datos:
@@ -55,19 +56,48 @@ Límites que el dashboard declara: las comarcas tienen cifras muy pequeñas y no
 3. Datos extra con fuente y fecha: accidentes por mes y clase, lluvia, población y vehículos (listo).
 4. Estadística: estacionalidad, chi-cuadrado y correlación con lluvia (listo).
 5. Tasas por habitante y por vehículo (listo).
-6. IA integrada al dashboard (en curso).
+6. Asistente estadístico con consultas locales y selección opcional de herramientas mediante Gemini o Groq (listo).
 7. Presentación (en curso).
 
 ## Cómo ejecutarlo
 
+En Windows, desde PowerShell:
+
+    git clone https://github.com/profesor003-fundesteam/bytebricks.git
+    cd bytebricks
     python -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    streamlit run app.py
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe -m streamlit run app.py
 
-Para correr las pruebas:
+En Linux o macOS, desde la raíz del repositorio, usa `.venv/bin/python` en los dos últimos comandos.
 
-    python -m pytest
+Para probar el asistente abre **Chat IA**. Las consultas reconocidas funcionan con los CSV del repositorio aunque no tengas claves. Usa `IA_HABILITADA = false` para desactivar la selección de herramientas por IA y las interpretaciones externas. [Arquitectura y catálogo del asistente](docs/asistente_ia.md)
+
+- «¿Cuánto aumentaron los accidentes entre 2024 y 2025?»
+- «Compara Panamá y Panamá Oeste en 2025».
+- «¿Cuál es la tasa por cada 100 000 habitantes en Panamá Oeste?»
+- «Muéstrame un gráfico de la evolución de accidentes desde 2016».
+
+Después de consultar una provincia puedes preguntar «¿Y en 2024?». El chat conserva el ámbito reciente y pide aclaración cuando «Panamá» podría referirse al país o a la provincia.
+
+### Configurar Gemini o Groq
+
+1. Si aún no tienes el archivo privado, copia `.streamlit/secrets.example.toml` a `.streamlit/secrets.toml`. En PowerShell puedes usar `Copy-Item .streamlit/secrets.example.toml .streamlit/secrets.toml`.
+2. Crea claves en proyectos del nivel gratuito. Obtén la de Gemini en [Google AI Studio](https://aistudio.google.com/api-keys) y la de Groq en [GroqCloud](https://console.groq.com/keys). Completa `IA_API_KEY` y/o `GROQ_API_KEY` en el archivo privado. Git excluye ese archivo.
+3. Ajusta `IA_MODELO` y `GROQ_MODELO` a los identificadores disponibles en tus cuentas. La plantilla incluye modelos con nivel gratuito documentado. Usa `IA_PROVEEDOR = "gemini"` o `"groq"` para elegir el principal. [Precios de Gemini](https://aistudio.google.com/docs/pricing) · [Límites de Groq](https://console.groq.com/docs/rate-limits)
+4. Reinicia Streamlit. También puedes configurar estas variables en el entorno. Los valores definidos en los secretos de Streamlit tienen prioridad.
+
+El chat limita cada pregunta a 300 caracteres. `IA_MAX_LLAMADAS` permite de uno a cuatro intentos externos por pregunta entre selección e interpretación. Aplica hasta seis intentos por minuto por sesión y, por proveedor, seis por minuto y 80 por 24 horas en el proceso compartido. Ante HTTP 429, 503 o 504, pausa ese proveedor durante un minuto. Las cuotas de cada cuenta las define su proveedor.
+
+### Preparar Streamlit Community Cloud
+
+Cuando la rama con la implementación esté en GitHub, selecciona el repositorio y esa rama en [Streamlit Community Cloud](https://share.streamlit.io/) y elige `app.py` como archivo principal. Para activar la interpretación entra a **Advanced settings → Secrets**, pega la configuración privada en formato TOML y guarda. Con el campo vacío, sigue disponible la consulta estadística. [Gestión de secretos en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
+
+### Ejecutar las pruebas
+
+    .\.venv\Scripts\python.exe -m pytest -v
+
+Las pruebas automatizadas usan proveedores simulados y no consumen cuota.
 
 Las imágenes de los gráficos para la presentación se exportan a `figures/` con `python -m src.exportar_figuras`.
 
@@ -77,6 +107,7 @@ Los CSV de `data/external/` se regeneran con `python -m src.poblacion`, `python 
 
 - `app.py`: portada del dashboard (Streamlit).
 - `pages/`: las páginas del dashboard.
+- `src/chat.py`, `src/ia.py` y `src/herramientas_ia.py` coordinan las consultas, los proveedores opcionales y el catálogo de cálculos autorizados.
 - `src/`: lógica separada de la interfaz. `datos.py` (carga y validación), `analisis.py` (métricas), `estadistica.py`, `tasas.py`, `poblacion.py`, `vehiculos.py`, `lluvia.py`, `extraccion_inec.py`, `exportar_figuras.py`, `comun.py` y `graficos.py`.
 - `tests/`: pruebas de los datos, las métricas y las páginas.
 - `data/raw/`: datos originales; `data/external/`: datos extra; `data/processed/`: tablas limpias.

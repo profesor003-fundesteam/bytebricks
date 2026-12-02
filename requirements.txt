@@ -1,4 +1,5 @@
 pandas
+python-dateutil
 matplotlib
 seaborn
 streamlit>=1.50
@@ -6,3 +7,5 @@ pytest
 scipy
 openpyxl
 xlrd
+google-genai==3.6.1
+groq==1.7.0
